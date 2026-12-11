@@ -1,0 +1,37 @@
+#include <stdio.h>
+int main()
+{
+    char s[200];
+    int i, ch=0, words=0, spaces=0, count=0;
+    int inword=0;
+
+    fgets(s, sizeof(s), stdin);
+
+    for(i=0; s[i]!='\0' && s[i]!='\n'; i++)
+    {
+        ch++;
+
+        if(s[i]==' ')
+        {
+            spaces++;
+            inword=0;
+        }
+        else
+        {
+            count++;
+
+            if(inword==0)
+            {
+                words++;
+                inword=1;
+            }
+        }
+    }
+
+    printf("Characters = %d\n", ch);
+    printf("Words = %d\n", words);
+    printf("Spaces = %d\n", spaces);
+    printf("Characters without spaces = %d", count);
+
+    return 0;
+}
